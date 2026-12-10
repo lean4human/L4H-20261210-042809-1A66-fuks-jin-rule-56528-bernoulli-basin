@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At p=0 the initialization is (1,1,0), and at p=1 it is (0,0,0), using the same polynomial formula.",
+      "clause": "bernoulli-initial-state",
+      "conclusion": "The three coefficients at time zero are q², q³ and pq² in that order, as in the proposition and the initial function.",
+      "definitions": "The triple uses real coordinates for the approximations to 00, 000 and 010 and the held-fixed probability q=1−p for 0.",
+      "dependencies": "The initial function uses real arithmetic and is selected by the zero case of the natural-number orbit recursion.",
+      "hypotheses": "The only allowed starting triple for a given p is the Bernoulli triple shown at README lines 5–9.",
+      "nonvacuity": "The interval includes p=1/2, which yields the concrete initial state (1/4,1/8,1/8).",
+      "quantifiers": "The real density p ranges over the entire closed unit interval in Proposition 4 and Target line 53.",
+      "scope_and_credit": "This is the Bernoulli family stated by Fukś and Jin on p. 14. The additional p on x₀ on p. 16 is inconsistent with both p. 14 and the later sentence on p. 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominators of all four quotients vanish at both endpoint starts because each product contains a and a=0.",
+      "clause": "overlap-quotients",
+      "conclusion": "The denominators of U,V,S,R are a,a,ab,a²b. The numerator of R is (x−y)²w², with the factors ordered differently in Lean.",
+      "definitions": "The two factors are a=q−x and b=x−1+2p. The overlap terms use w=q−x−z and x−y as shown in the four products.",
+      "dependencies": "The substitutions use the block consistency identities invoked after Eq. (18). The constant c is used in the update of Eq. (17).",
+      "hypotheses": "Equation (18) assigns zero when the denominator vanishes. Positivity of the relevant factors along interior orbits is an obligation below.",
+      "nonvacuity": "At p=1/2 with the specified starting triple, both elementary factors equal 1/4, so the nonzero quotient branch occurs.",
+      "quantifiers": "The auxiliary quotient is a real-valued function of two real arguments, used at each prescribed dynamical state.",
+      "scope_and_credit": "Fukś and Jin give the overlap formulas on p. 13. Real division away from zero totalizes the expression on all real inputs and agrees with the paper wherever the specified orbit uses it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The division convention makes the update defined at both endpoints. There c and the four overlap terms all vanish on the given starts.",
+      "clause": "overlap-update",
+      "conclusion": "The x and y coordinates subtract c and add U. The z coordinate adds 2c and S and subtracts V, U and R.",
+      "definitions": "The Lean update sets c=p(1−p)⁴, the exact invariant probability of 00100 from Eq. (8).",
+      "dependencies": "The map depends on the two invariants from Eqs. (6) and (8), together with Eq. (18) for the four longer blocks.",
+      "hypotheses": "The update uses the existing value of q, invariant c, and the four Bayesian contributions from the current state.",
+      "nonvacuity": "The map is evaluated on the admissible Bernoulli family and has genuine nonzero quotient inputs at its interior starts.",
+      "quantifiers": "For each density in the closed interval, the same ordered triple map is applied at every successor time.",
+      "scope_and_credit": "Equation (17) is the authors’ block relation. Substituting their chosen Bayesian terms gives this third-order local-structure map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each endpoint has an infinite constant orbit under this total recursion, so the same index domain applies.",
+      "clause": "natural-number-orbit",
+      "conclusion": "The Lean recursion produces precisely the orbit referred to by both the convergence and the rational-step statements.",
+      "definitions": "The base case is the Bernoulli triple and the successor applies the overlap map to the preceding state.",
+      "dependencies": "Orbit construction uses the previously defined real triple, initial condition and Eq. (17) overlap map.",
+      "hypotheses": "There is no independently chosen sequence or initial state. The recurrence is the defining rule at every step.",
+      "nonvacuity": "The clauses of the natural-number recursion define a state for every index, even when the starting overlap denominator is zero.",
+      "quantifiers": "The parameter is fixed during each orbit and every natural number is an allowed iterate index, starting with zero.",
+      "scope_and_credit": "The recurrence matches the authors’ iteration on the Bernoulli family and fixes the endpoint convention of Eq. (18).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither positivity inequality is required for p=0 or p=1. Both still fall under the separate convergence clause.",
+      "clause": "interior-denominators",
+      "conclusion": "Both factors of the unsimplified overlap denominators are strictly positive at every interior iterate.",
+      "definitions": "The two expressions are exactly divisor01 and divisor11 in Target lines 8–10 evaluated at the current orbit state.",
+      "dependencies": "Strict positivity of both factors yields nonzero denominators a, ab and a²b, justifying every rational quotient in Eq. (19).",
+      "hypotheses": "The inequalities occur inside the proposition as results of the interior hypotheses, with no extra positivity assumption.",
+      "nonvacuity": "The interior antecedent holds at p=1/2 and the quantifier over time includes n=0.",
+      "quantifiers": "For each interior real p with 0<p<1, Lean requires both inequalities at every n of type ℕ.",
+      "scope_and_credit": "This obligation makes explicit the domain needed by the paper’s rational formula. TrureTuring supplies the corresponding all-iterate bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=0 and p=1 the orbit is still defined by Eq. (17) with the zero rule, and this rational equality is asserted on the open interval.",
+      "clause": "interior-rational-step",
+      "conclusion": "The claimed equality identifies the overlap successor with the displayed rational triple. Its z component combines U and V into a factor of two.",
+      "definitions": "Equation (19) has equal additive updates for x and y and uses the denominators q−x and x−1+2p in the z component.",
+      "dependencies": "The positive factors allow all four quotient values to use ordinary division. Commutativity gives U=V and permits the factored denominator a²b.",
+      "hypotheses": "The hypotheses are exactly 0<p and p<1. The same conjunction also asserts positivity of both divisors at the current state.",
+      "nonvacuity": "There is one Eq. (19) instance for the first successor and every later successor at each interior density.",
+      "quantifiers": "Each real interior density and every natural index satisfy the successor equality at that index in Target line 58.",
+      "scope_and_credit": "The identity formalizes when Eq. (19) of Fukś and Jin is valid for this orbit. The all-iterate justification is supplied by the fixed Lean result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p=0 the limit evaluates to (1,1,0) and for p=1 it evaluates to (0,0,0). These are the same as the endpoint starts.",
+      "clause": "closed-interval-limit",
+      "conclusion": "The target function at lines 45–46 gives q−pq², q−2pq² and pq⁴, agreeing coordinate by coordinate with Eq. (20).",
+      "definitions": "Tendsto from atTop to the neighborhood filter of the real triple matches convergence of all three real coordinates.",
+      "dependencies": "The limit is in the product topology on ℝ × ℝ × ℝ. The target is paired with the separate conditional Eq. (19) obligation.",
+      "hypotheses": "The orbit is the prescribed Bernoulli orbit under the zero-guarded overlap update for the entire closed interval.",
+      "nonvacuity": "Every admissible density determines an orbit and a concrete limit candidate. A positive number of time steps is not an antecedent.",
+      "quantifiers": "For every real p satisfying the two inclusive unit-interval inequalities, the natural-number orbit has the stated limit.",
+      "scope_and_credit": "Convergence to Eq. (20) is Proposition 4 by Fukś and Jin. Their local stability and numerical basin illustration precede the fixed formal proof of the full orbit claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "These cases use the convention of Eq. (18) at each successor, as specified in the last sentence of README line 44.",
+      "clause": "endpoint-convention",
+      "conclusion": "The overlap update fixes both starting triples and they are the appropriate Eq. (20) triples. The endpoint assertions follow in the same proposition.",
+      "definitions": "The scalar quotient uses zero on a zero divisor, and all four overlap terms call this same scalar function.",
+      "dependencies": "The endpoint interpretation follows from the explicit scalar zero branch and the use of Eq. (17) in the recursion.",
+      "hypotheses": "At both initial states q−x=0 and c=0. The overlap products have zero denominator even when the second factor at p=1 is one.",
+      "nonvacuity": "Both endpoint instances are included as actual unit-interval inputs, with concrete fixed triples and a state at each index.",
+      "quantifiers": "The two exceptional densities are p=0 and p=1, with the general convergence quantifier covering each of them.",
+      "scope_and_credit": "The authors mention direct endpoint verification on p. 16. The target expresses that endpoint handling via their p. 13 zero-division rule.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1a106211bc3d31db79f5b07f98cf2e0bec31d21f22dd8bb8c19c00916a55d181",
+  "repository": "lean4human/L4H-20261210-042809-1A66-fuks-jin-rule-56528-bernoulli-basin",
+  "reviewer_operation": "site-review-_FMiKQZXhm_O22VqgWyEcNEfdvD2ow-W1wV2q8ntlIY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen target accounts for the complete Bernoulli initial family, the overlap products and zero convention, the full Eq. (19) interior domain and identity, and convergence to Eq. (20) over the closed interval. The printed proposition, the earlier initial-data sentence on p. 14 and the later verification sentence on p. 16 all use x₀=q². This fixes the source reading where the basin paragraph on p. 16 has an extra factor p. The authors provide local stability and a numerical illustration of the missing basin step. The proofs of interior positivity and convergence along the prescribed orbit are covered by the fixed TrureTuring declaration and are credited separately.",
+  "source_digest": "07765af15e9ae0adf2b91919229f1a93a93190e3582a86b5c59ed1d695bf35e9",
+  "target_id": "proposition"
+}

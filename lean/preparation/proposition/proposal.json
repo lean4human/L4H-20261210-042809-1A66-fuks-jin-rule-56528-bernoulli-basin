@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p\\in[0,1]$, $q=1-p$, and let $(x_n,y_n,z_n)$ be the third-order local-structure orbit for the binary cellular automaton Rule 56528, with Bernoulli initial data\n$$\n(x_0,y_0,z_0)=(q^2,q^3,pq^2).\n$$\nHere the three coordinates approximate the block probabilities for $00$, $000$ and $010$ respectively, and the probability of $0$ is held fixed at $q$.",
+      "id": "bernoulli-initial-state",
+      "lean_fragment": "noncomputable def fuksJin56528Initial (p : ℝ) : fuksJin56528Blocks := ((1 - p)^2, (1 - p)^3, p * (1 - p)^2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the overlap quotient $B(u,v)$ to be $0$ when $v=0$ and $u/v$ otherwise. For a state $(x,y,z)$ put\n$$\na=q-x,\\quad b=x-1+2p,\\quad w=q-x-z,\\quad c=pq^4,\n$$\nand define the four overlap terms for blocks $0010$, $0100$, $00110$ and $001100$ by\n$$\n\\begin{aligned}\nU&=B((x-y)z,a),\\\\\nV&=B(z(x-y),a),\\\\\nS&=B((x-y)w^2,ab),\\\\\nR&=B((x-y)^2w^2,a^2b).\n\\end{aligned}\n$$",
+      "id": "overlap-quotients",
+      "lean_fragment": "noncomputable def fuksJin56528Divisor01 (p : ℝ) (b : fuksJin56528Blocks) : ℝ := 1 - p - b.1\n\nnoncomputable def fuksJin56528Divisor11 (p : ℝ) (b : fuksJin56528Blocks) : ℝ := b.1 - 1 + 2 * p\n\nnoncomputable def fuksJin56528Bayes (num den : ℝ) : ℝ := if den = 0 then 0 else num / den\n\nnoncomputable def fuksJin56528Term0010 (p : ℝ) (b : fuksJin56528Blocks) : ℝ :=\n  fuksJin56528Bayes ((b.1 - b.2.1) * b.2.2) (fuksJin56528Divisor01 p b)\n\nnoncomputable def fuksJin56528Term0100 (p : ℝ) (b : fuksJin56528Blocks) : ℝ :=\n  fuksJin56528Bayes (b.2.2 * (b.1 - b.2.1)) (fuksJin56528Divisor01 p b)\n\nnoncomputable def fuksJin56528Term00110 (p : ℝ) (b : fuksJin56528Blocks) : ℝ :=\n  let w := 1 - p - b.1 - b.2.2\n  fuksJin56528Bayes ((b.1 - b.2.1) * w * w) (fuksJin56528Divisor01 p b * fuksJin56528Divisor11 p b)\n\nnoncomputable def fuksJin56528Term001100 (p : ℝ) (b : fuksJin56528Blocks) : ℝ :=\n  let w := 1 - p - b.1 - b.2.2\n  fuksJin56528Bayes ((b.1 - b.2.1) * w * w * (b.1 - b.2.1))\n    (fuksJin56528Divisor01 p b * fuksJin56528Divisor11 p b * fuksJin56528Divisor01 p b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The overlap update of Eqs. (17)–(18) sends $(x,y,z)$ to\n$$\n(x-c+U,\\ y-c+U,\\ 2c-V+z-U+S-R).\n$$\nThis defines the orbit for every $p\\in[0,1]$, including the singular endpoints.",
+      "id": "overlap-update",
+      "lean_fragment": "noncomputable def fuksJin56528Eq17 (p : ℝ) (b : fuksJin56528Blocks) : fuksJin56528Blocks :=\n  let c := p * (1 - p)^4\n  (b.1 - c + fuksJin56528Term0010 p b, b.2.1 - c + fuksJin56528Term0010 p b,\n    2 * c - fuksJin56528Term0100 p b + b.2.2 - fuksJin56528Term0010 p b + fuksJin56528Term00110 p b - fuksJin56528Term001100 p b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameter $p$ is a real number in $[0,1]$, $q=1-p$, and the orbit is indexed by $n\\in\\mathbb N$ starting at $0$. Use the stated Bernoulli initial data and the overlap recurrence at every step, with the exact invariant block probability $c=pq^4$ from Eq. (8).",
+      "id": "natural-number-orbit",
+      "lean_fragment": "noncomputable def fuksJin56528Orbit (p : ℝ) : ℕ → fuksJin56528Blocks\n  | 0 => fuksJin56528Initial p\n  | n + 1 => fuksJin56528Eq17 p (fuksJin56528Orbit p n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every $0<p<1$ and every $n\\in\\mathbb N$ both $q-x_n>0$ and $x_n-1+2p>0$. Thus each update of the interior orbit agrees with the rational recurrence of Eq. (19), namely",
+      "id": "interior-denominators",
+      "lean_fragment": "      (0 < p → p < 1 → ∀ n : ℕ,\n        0 < fuksJin56528Divisor01 p (fuksJin56528Orbit p n) ∧\n        0 < fuksJin56528Divisor11 p (fuksJin56528Orbit p n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every $0<p<1$ and every $n\\in\\mathbb N$ both $q-x_n>0$ and $x_n-1+2p>0$. Thus each update of the interior orbit agrees with the rational recurrence of Eq. (19), namely\n$$\n\\begin{aligned}\nx_{n+1}&=x_n-pq^4+\\frac{(x_n-y_n)z_n}{q-x_n},\\\\\ny_{n+1}&=y_n-pq^4+\\frac{(x_n-y_n)z_n}{q-x_n},\\\\\nz_{n+1}&=2pq^4-\\frac{2(x_n-y_n)z_n}{q-x_n}+z_n\\\\\n&\\quad+\\frac{(x_n-y_n)(q-x_n-z_n)^2}{(q-x_n)(x_n-1+2p)}\\\\\n&\\quad-\\frac{(x_n-y_n)^2(q-x_n-z_n)^2}{(q-x_n)^2(x_n-1+2p)}.\n\\end{aligned}\n$$",
+      "id": "interior-rational-step",
+      "lean_fragment": "noncomputable def fuksJin56528Eq19 (p : ℝ) (b : fuksJin56528Blocks) : fuksJin56528Blocks :=\n  let (x, y, z) := b\n  let q := 1 - p\n  (x - p * q^4 + (x - y) * z / (q - x),\n   y - p * q^4 + (x - y) * z / (q - x),\n   2 * p * q^4 - 2 * (x - y) * z / (q - x) + z +\n     (x - y) * (q - x - z)^2 / ((q - x) * (x - 1 + 2 * p)) -\n     (x - y)^2 * (q - x - z)^2 / ((q - x)^2 * (x - 1 + 2 * p)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the convergence, for every $p\\in[0,1]$,\n$$\n\\lim_{n\\to\\infty}(x_n,y_n,z_n)=(q-pq^2,\\ q-2pq^2,\\ pq^4).\n$$",
+      "id": "closed-interval-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p ∈ Set.Icc (0 : ℝ) 1,\n    Tendsto (fuksJin56528Orbit p) atTop (𝓝 (fuksJin56528Target p)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The limit is Eq. (20) of the paper. At $p=0$ and $p=1$ use the overlap update with the zero-denominator rule.",
+      "id": "endpoint-convention",
+      "lean_fragment": "noncomputable def fuksJin56528Bayes (num den : ℝ) : ℝ := if den = 0 then 0 else num / den",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f999f5bb1ab49c8213813bfeb0948892f9bd3dcd",
+  "reading": {
+    "en": {
+      "contribution": "This target makes the third-order overlap recurrence explicit, includes both endpoint densities and asks for an all-iterate justification of the interior rational formula as well as convergence to Eq. (20).",
+      "credit": "Henryk Fukś and Yucen Jin give Proposition 4 and its local stability analysis, and illustrate the Bernoulli basin numerically. The fixed TrureTuring declaration supplies the full argument for the specified orbit.",
+      "motivation": "Local stability near the fixed point leaves the fate of the prescribed Bernoulli orbit to be established for each density. The convergence statement settles this step of the finite-dimensional prediction.",
+      "statement": "Let $p\\in[0,1]$, $q=1-p$, and let $(x_n,y_n,z_n)$ be the third-order local-structure orbit for the binary cellular automaton Rule 56528, with Bernoulli initial data\n$$\n(x_0,y_0,z_0)=(q^2,q^3,pq^2).\n$$\nHere the three coordinates approximate the block probabilities for $00$, $000$ and $010$ respectively, and the probability of $0$ is held fixed at $q$.\n\nDefine the overlap quotient $B(u,v)$ to be $0$ when $v=0$ and $u/v$ otherwise. For a state $(x,y,z)$ put\n$$\na=q-x,\\quad b=x-1+2p,\\quad w=q-x-z,\\quad c=pq^4,\n$$\nand define the four overlap terms for blocks $0010$, $0100$, $00110$ and $001100$ by\n$$\n\\begin{aligned}\nU&=B((x-y)z,a),\\\\\nV&=B(z(x-y),a),\\\\\nS&=B((x-y)w^2,ab),\\\\\nR&=B((x-y)^2w^2,a^2b).\n\\end{aligned}\n$$\nThe overlap update of Eqs. (17)–(18) sends $(x,y,z)$ to\n$$\n(x-c+U,\\ y-c+U,\\ 2c-V+z-U+S-R).\n$$\nThis defines the orbit for every $p\\in[0,1]$, including the singular endpoints.\n\nShow that for every $0<p<1$ and every $n\\in\\mathbb N$ both $q-x_n>0$ and $x_n-1+2p>0$. Thus each update of the interior orbit agrees with the rational recurrence of Eq. (19), namely\n$$\n\\begin{aligned}\nx_{n+1}&=x_n-pq^4+\\frac{(x_n-y_n)z_n}{q-x_n},\\\\\ny_{n+1}&=y_n-pq^4+\\frac{(x_n-y_n)z_n}{q-x_n},\\\\\nz_{n+1}&=2pq^4-\\frac{2(x_n-y_n)z_n}{q-x_n}+z_n\\\\\n&\\quad+\\frac{(x_n-y_n)(q-x_n-z_n)^2}{(q-x_n)(x_n-1+2p)}\\\\\n&\\quad-\\frac{(x_n-y_n)^2(q-x_n-z_n)^2}{(q-x_n)^2(x_n-1+2p)}.\n\\end{aligned}\n$$\nProve the convergence, for every $p\\in[0,1]$,\n$$\n\\lim_{n\\to\\infty}(x_n,y_n,z_n)=(q-pq^2,\\ q-2pq^2,\\ pq^4).\n$$\nThe limit is Eq. (20) of the paper. At $p=0$ and $p=1$ use the overlap update with the zero-denominator rule.",
+      "title": "Fukś–Jin: the Bernoulli basin of the Rule 56528 local-structure recurrence"
+    },
+    "zh": {
+      "contribution": "目标明确给出带零分母规则的重叠递推，并要求证明所有内点迭代的两个分母因子为正、每步符合式 (19)，以及含两端点的完整区间上收敛至式 (20)。",
+      "credit": "Henryk Fukś 与 Yucen Jin 提出命题 4，给出局部稳定性分析，并用数值图示说明 Bernoulli 初值的吸引域归属。固定版本的 TrureTuring 声明证明了给定轨道的全区间结论。",
+      "motivation": "局部稳定性保证不动点附近的轨道收敛。要确立这条三阶局部结构递推的预测，还须证明整个密度区间上的 Bernoulli 初值具有所述极限。",
+      "statement": "设 $p\\in[0,1]$，$q=1-p$。考虑二元元胞自动机规则 56528 的三阶局部结构递推轨道 $(x_n,y_n,z_n)$，取 Bernoulli 初值\n$$\n(x_0,y_0,z_0)=(q^2,q^3,pq^2).\n$$\n三个坐标分别近似字块 $00$、$000$ 和 $010$ 的概率，符号 $0$ 的概率固定为 $q$。\n\n定义重叠商 $B(u,v)$，当 $v=0$ 时取 $0$，否则取 $u/v$。对于状态 $(x,y,z)$，记\n$$\na=q-x,\\quad b=x-1+2p,\\quad w=q-x-z,\\quad c=pq^4,\n$$\n并将字块 $0010$、$0100$、$00110$ 和 $001100$ 对应的四个重叠项定义为\n$$\n\\begin{aligned}\nU&=B((x-y)z,a),\\\\\nV&=B(z(x-y),a),\\\\\nS&=B((x-y)w^2,ab),\\\\\nR&=B((x-y)^2w^2,a^2b).\n\\end{aligned}\n$$\n原文式 (17)–(18) 的重叠更新把 $(x,y,z)$ 映为\n$$\n(x-c+U,\\ y-c+U,\\ 2c-V+z-U+S-R).\n$$\n该更新在所有 $p\\in[0,1]$ 上定义轨道，包括分母为零的端点。\n\n证明对任意 $0<p<1$ 和任意 $n\\in\\mathbb N$，均有 $q-x_n>0$ 且 $x_n-1+2p>0$，从而内点轨道的每一步更新均与原文式 (19) 的有理递推一致，即\n$$\n\\begin{aligned}\nx_{n+1}&=x_n-pq^4+\\frac{(x_n-y_n)z_n}{q-x_n},\\\\\ny_{n+1}&=y_n-pq^4+\\frac{(x_n-y_n)z_n}{q-x_n},\\\\\nz_{n+1}&=2pq^4-\\frac{2(x_n-y_n)z_n}{q-x_n}+z_n\\\\\n&\\quad+\\frac{(x_n-y_n)(q-x_n-z_n)^2}{(q-x_n)(x_n-1+2p)}\\\\\n&\\quad-\\frac{(x_n-y_n)^2(q-x_n-z_n)^2}{(q-x_n)^2(x_n-1+2p)}.\n\\end{aligned}\n$$\n证明对所有 $p\\in[0,1]$ 均有\n$$\n\\lim_{n\\to\\infty}(x_n,y_n,z_n)=(q-pq^2,\\ q-2pq^2,\\ pq^4).\n$$\n该极限即原文式 (20)。在 $p=0$ 和 $p=1$ 时，使用带有零分母规则的重叠更新。",
+      "title": "Fukś–Jin 规则 56528 局部结构递推的 Bernoulli 吸引域"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042809-1A66-fuks-jin-rule-56528-bernoulli-basin",
+  "review_scope": {
+    "boundary_cases": "At p=0 and p=1, the overlap rule fixes (1,1,0) and (0,0,0) respectively. The Eq. (19) equality and strict divisors are required only in the interior.",
+    "correspondence": {
+      "conclusion": "The overlap orbit tends to (q−pq²,q−2pq²,pq⁴) for all admissible densities. In the interior, both divisor factors are strictly positive at every natural index and every successor equals the Eq. (19) rational step.",
+      "correspondence": "The frozen Lean definitions match the overlap products, coordinates, starting triple, zero branch and limit in the frozen manuscript. The universal closed-interval convergence and conditional interior conclusions are the two parts of wishpool_target_prop.",
+      "definitions": "Use q=1−p, the ordered triple approximating blocks 00, 000 and 010, the Eq. (8) invariant for 00100, the Eq. (17) block update and the four Eq. (18) Bayesian extensions with the stated zero-denominator rule.",
+      "hypotheses": "The only density domain is real p in [0,1], and the orbit starts at (q²,q³,pq²). For the two positivity assertions and the rational-step equality, the density lies strictly inside the interval.",
+      "reviewer": "site-review-_FMiKQZXhm_O22VqgWyEcNEfdvD2ow-W1wV2q8ntlIY",
+      "scope": "The claim concerns the single third-order recurrence initialized by the Bernoulli family. The source credit covers the stated limit, local stability analysis and the numerical example. The formal proof covers the full family and the interior divisor obligations.",
+      "source_statement": "ArXiv:2601.00479v1, §5, printed and PDF p. 14 Proposition 4, HTML Proposition 5.1, with Eq. (19) and limit in Eq. (20). The proof after Eq. (22) on p. 16 explicitly leaves the Bernoulli basin step to numerical illustration in Fig. 4 on p. 17."
+    },
+    "dependencies": "The statement uses Mathlib real arithmetic and filter convergence, plus definitions in the frozen target. Its source correspondence uses Eqs. (6), (8), (17), (18), (19) and (20).",
+    "domains": "The parameter is real, the state is a triple of reals and the sequence is indexed by natural numbers beginning at zero.",
+    "nonvacuity": "Each p in the closed interval determines one explicit initial state and a total overlap orbit. The antecedents for the rational steps hold, for example, at p=1/2.",
+    "preparer": "site-publication-f999f5bb1ab49c8213813bfeb0948892f9bd3dcd",
+    "reviewer": "site-review-_FMiKQZXhm_O22VqgWyEcNEfdvD2ow-W1wV2q8ntlIY",
+    "source_sha256": "07765af15e9ae0adf2b91919229f1a93a93190e3582a86b5c59ed1d695bf35e9",
+    "target_digest": "10119680d357ff3fcd585a918fd1983300ed783e2dd604c4855a2a5da39ef231"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Henryk Fukś",
+      "Yucen Jin"
+    ],
+    "locator": "§5, PDF Proposition 4 (HTML Proposition 5.1), printed and PDF p. 14, Eqs. (19)–(20). The proof on p. 16 after Eq. (22) explicitly leaves Bernoulli basin membership to a numerical illustration (Fig. 4, p. 17).",
+    "path": "README.md",
+    "prior_credit": "Fukś and Jin state the convergence as Proposition 4 (HTML Proposition 5.1), give the fixed point and analyze local stability. They explicitly leave the Bernoulli initial-point basin argument to numerical illustration. TrureTuring supplies the missing all-real argument, including interior divisor bounds and the well-defined overlap orbit at both endpoints, in the cited fixed Lean declaration.",
+    "revision": "f999f5bb1ab49c8213813bfeb0948892f9bd3dcd",
+    "sha256": "07765af15e9ae0adf2b91919229f1a93a93190e3582a86b5c59ed1d695bf35e9"
+  },
+  "source_digest": "07765af15e9ae0adf2b91919229f1a93a93190e3582a86b5c59ed1d695bf35e9",
+  "sources": {
+    "README.md": {
+      "sha256": "07765af15e9ae0adf2b91919229f1a93a93190e3582a86b5c59ed1d695bf35e9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Topology\n\nabbrev fuksJin56528Blocks := ℝ × ℝ × ℝ\n\nnoncomputable def fuksJin56528Divisor01 (p : ℝ) (b : fuksJin56528Blocks) : ℝ := 1 - p - b.1\n\nnoncomputable def fuksJin56528Divisor11 (p : ℝ) (b : fuksJin56528Blocks) : ℝ := b.1 - 1 + 2 * p\n\nnoncomputable def fuksJin56528Bayes (num den : ℝ) : ℝ := if den = 0 then 0 else num / den\n\nnoncomputable def fuksJin56528Term0010 (p : ℝ) (b : fuksJin56528Blocks) : ℝ :=\n  fuksJin56528Bayes ((b.1 - b.2.1) * b.2.2) (fuksJin56528Divisor01 p b)\n\nnoncomputable def fuksJin56528Term0100 (p : ℝ) (b : fuksJin56528Blocks) : ℝ :=\n  fuksJin56528Bayes (b.2.2 * (b.1 - b.2.1)) (fuksJin56528Divisor01 p b)\n\nnoncomputable def fuksJin56528Term00110 (p : ℝ) (b : fuksJin56528Blocks) : ℝ :=\n  let w := 1 - p - b.1 - b.2.2\n  fuksJin56528Bayes ((b.1 - b.2.1) * w * w) (fuksJin56528Divisor01 p b * fuksJin56528Divisor11 p b)\n\nnoncomputable def fuksJin56528Term001100 (p : ℝ) (b : fuksJin56528Blocks) : ℝ :=\n  let w := 1 - p - b.1 - b.2.2\n  fuksJin56528Bayes ((b.1 - b.2.1) * w * w * (b.1 - b.2.1))\n    (fuksJin56528Divisor01 p b * fuksJin56528Divisor11 p b * fuksJin56528Divisor01 p b)\n\nnoncomputable def fuksJin56528Eq17 (p : ℝ) (b : fuksJin56528Blocks) : fuksJin56528Blocks :=\n  let c := p * (1 - p)^4\n  (b.1 - c + fuksJin56528Term0010 p b, b.2.1 - c + fuksJin56528Term0010 p b,\n    2 * c - fuksJin56528Term0100 p b + b.2.2 - fuksJin56528Term0010 p b + fuksJin56528Term00110 p b - fuksJin56528Term001100 p b)\n\nnoncomputable def fuksJin56528Eq19 (p : ℝ) (b : fuksJin56528Blocks) : fuksJin56528Blocks :=\n  let (x, y, z) := b\n  let q := 1 - p\n  (x - p * q^4 + (x - y) * z / (q - x),\n   y - p * q^4 + (x - y) * z / (q - x),\n   2 * p * q^4 - 2 * (x - y) * z / (q - x) + z +\n     (x - y) * (q - x - z)^2 / ((q - x) * (x - 1 + 2 * p)) -\n     (x - y)^2 * (q - x - z)^2 / ((q - x)^2 * (x - 1 + 2 * p)))\n\nnoncomputable def fuksJin56528Initial (p : ℝ) : fuksJin56528Blocks := ((1 - p)^2, (1 - p)^3, p * (1 - p)^2)\n\nnoncomputable def fuksJin56528Target (p : ℝ) : fuksJin56528Blocks :=\n  (1 - p - p * (1 - p)^2, 1 - p - 2 * p * (1 - p)^2, p * (1 - p)^4)\n\nnoncomputable def fuksJin56528Orbit (p : ℝ) : ℕ → fuksJin56528Blocks\n  | 0 => fuksJin56528Initial p\n  | n + 1 => fuksJin56528Eq17 p (fuksJin56528Orbit p n)\n\ndef wishpool_target_prop : Prop :=\n  ∀ p ∈ Set.Icc (0 : ℝ) 1,\n    Tendsto (fuksJin56528Orbit p) atTop (𝓝 (fuksJin56528Target p)) ∧\n      (0 < p → p < 1 → ∀ n : ℕ,\n        0 < fuksJin56528Divisor01 p (fuksJin56528Orbit p n) ∧\n        0 < fuksJin56528Divisor11 p (fuksJin56528Orbit p n) ∧\n        fuksJin56528Orbit p (n + 1) = fuksJin56528Eq19 p (fuksJin56528Orbit p n))\n",
+    "state": "preparing",
+    "target_digest": "10119680d357ff3fcd585a918fd1983300ed783e2dd604c4855a2a5da39ef231"
+  },
+  "target_id": "proposition"
+}
