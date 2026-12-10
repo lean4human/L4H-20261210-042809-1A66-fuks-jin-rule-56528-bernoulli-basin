@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042809-1A66-fuks-jin-rule-56528-bernoulli-basin",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p\\in[0,1]$, $q=1-p$, and let $(x_n,y_n,z_n)$ be the third-order local-structure orbit for the binary cellular automaton Rule 56528, with Bernoulli initial data\n$$\n(x_0,y_0,z_0)=(q^2,q^3,pq^2).\n$$\nHere the three coordinates approximate the block probabilities for $00$, $000$ and $010$ respectively, and the probability of $0$ is held fixed at $q$.\n\nDefine the overlap quotient $B(u,v)$ to be $0$ when $v=0$ and $u/v$ otherwise. For a state $(x,y,z)$ put\n$$\na=q-x,\\quad b=x-1+2p,\\quad w=q-x-z,\\quad c=pq^4,\n$$\nand define the four overlap terms for blocks $0010$, $0100$, $00110$ and $001100$ by\n$$\n\\begin{aligned}\nU&=B((x-y)z,a),\\\\\nV&=B(z(x-y),a),\\\\\nS&=B((x-y)w^2,ab),\\\\\nR&=B((x-y)^2w^2,a^2b).\n\\end{aligned}\n$$\nThe overlap update of Eqs. (17)–(18) sends $(x,y,z)$ to\n$$\n(x-c+U,\\ y-c+U,\\ 2c-V+z-U+S-R).\n$$\nThis defines the orbit for every $p\\in[0,1]$, including the singular endpoints.\n\nShow that for every $0<p<1$ and every $n\\in\\mathbb N$ both $q-x_n>0$ and $x_n-1+2p>0$. Thus each update of the interior orbit agrees with the rational recurrence of Eq. (19), namely\n$$\n\\begin{aligned}\nx_{n+1}&=x_n-pq^4+\\frac{(x_n-y_n)z_n}{q-x_n},\\\\\ny_{n+1}&=y_n-pq^4+\\frac{(x_n-y_n)z_n}{q-x_n},\\\\\nz_{n+1}&=2pq^4-\\frac{2(x_n-y_n)z_n}{q-x_n}+z_n\\\\\n&\\quad+\\frac{(x_n-y_n)(q-x_n-z_n)^2}{(q-x_n)(x_n-1+2p)}\\\\\n&\\quad-\\frac{(x_n-y_n)^2(q-x_n-z_n)^2}{(q-x_n)^2(x_n-1+2p)}.\n\\end{aligned}\n$$\nProve the convergence, for every $p\\in[0,1]$,\n$$\n\\lim_{n\\to\\infty}(x_n,y_n,z_n)=(q-pq^2,\\ q-2pq^2,\\ pq^4).\n$$\nThe limit is Eq. (20) of the paper. At $p=0$ and $p=1$ use the overlap update with the zero-denominator rule.",
+          "title": "Fukś–Jin: the Bernoulli basin of the Rule 56528 local-structure recurrence",
+          "value": "Convergence from the Bernoulli family for the entire density interval establishes the asymptotic prediction of the third-order local-structure model in this example. Positivity of the interior divisors justifies the rational form of the recurrence along the prescribed orbit."
+        },
+        "zh": {
+          "statement": "设 $p\\in[0,1]$，$q=1-p$。考虑二元元胞自动机规则 56528 的三阶局部结构递推轨道 $(x_n,y_n,z_n)$，取 Bernoulli 初值\n$$\n(x_0,y_0,z_0)=(q^2,q^3,pq^2).\n$$\n三个坐标分别近似字块 $00$、$000$ 和 $010$ 的概率，符号 $0$ 的概率固定为 $q$。\n\n定义重叠商 $B(u,v)$，当 $v=0$ 时取 $0$，否则取 $u/v$。对于状态 $(x,y,z)$，记\n$$\na=q-x,\\quad b=x-1+2p,\\quad w=q-x-z,\\quad c=pq^4,\n$$\n并将字块 $0010$、$0100$、$00110$ 和 $001100$ 对应的四个重叠项定义为\n$$\n\\begin{aligned}\nU&=B((x-y)z,a),\\\\\nV&=B(z(x-y),a),\\\\\nS&=B((x-y)w^2,ab),\\\\\nR&=B((x-y)^2w^2,a^2b).\n\\end{aligned}\n$$\n原文式 (17)–(18) 的重叠更新把 $(x,y,z)$ 映为\n$$\n(x-c+U,\\ y-c+U,\\ 2c-V+z-U+S-R).\n$$\n该更新在所有 $p\\in[0,1]$ 上定义轨道，包括分母为零的端点。\n\n证明对任意 $0<p<1$ 和任意 $n\\in\\mathbb N$，均有 $q-x_n>0$ 且 $x_n-1+2p>0$，从而内点轨道的每一步更新均与原文式 (19) 的有理递推一致，即\n$$\n\\begin{aligned}\nx_{n+1}&=x_n-pq^4+\\frac{(x_n-y_n)z_n}{q-x_n},\\\\\ny_{n+1}&=y_n-pq^4+\\frac{(x_n-y_n)z_n}{q-x_n},\\\\\nz_{n+1}&=2pq^4-\\frac{2(x_n-y_n)z_n}{q-x_n}+z_n\\\\\n&\\quad+\\frac{(x_n-y_n)(q-x_n-z_n)^2}{(q-x_n)(x_n-1+2p)}\\\\\n&\\quad-\\frac{(x_n-y_n)^2(q-x_n-z_n)^2}{(q-x_n)^2(x_n-1+2p)}.\n\\end{aligned}\n$$\n证明对所有 $p\\in[0,1]$ 均有\n$$\n\\lim_{n\\to\\infty}(x_n,y_n,z_n)=(q-pq^2,\\ q-2pq^2,\\ pq^4).\n$$\n该极限即原文式 (20)。在 $p=0$ 和 $p=1$ 时，使用带有零分母规则的重叠更新。",
+          "title": "Fukś–Jin 规则 56528 局部结构递推的 Bernoulli 吸引域",
+          "value": "整个密度区间上 Bernoulli 初值的收敛性确立了本例三阶局部结构模型的渐近预测。内点分母的正性保证给定轨道上的有理递推式成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Henryk Fukś",
+          "Yucen Jin"
+        ],
+        "locator": "§5, PDF Proposition 4 (HTML Proposition 5.1), printed and PDF p. 14, Eqs. (19)–(20). The proof on p. 16 after Eq. (22) explicitly leaves Bernoulli basin membership to a numerical illustration (Fig. 4, p. 17).",
+        "path": "README.md",
+        "prior_credit": "Fukś and Jin state the convergence as Proposition 4 (HTML Proposition 5.1), give the fixed point and analyze local stability. They explicitly leave the Bernoulli initial-point basin argument to numerical illustration. TrureTuring supplies the missing all-real argument, including interior divisor bounds and the well-defined overlap orbit at both endpoints, in the cited fixed Lean declaration.",
+        "revision": "f999f5bb1ab49c8213813bfeb0948892f9bd3dcd",
+        "sha256": "07765af15e9ae0adf2b91919229f1a93a93190e3582a86b5c59ed1d695bf35e9"
+      },
+      "state": "preparing",
+      "target_digest": "10119680d357ff3fcd585a918fd1983300ed783e2dd604c4855a2a5da39ef231"
+    }
+  }
 }
