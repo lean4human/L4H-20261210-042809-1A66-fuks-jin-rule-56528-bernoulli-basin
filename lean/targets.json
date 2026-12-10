@@ -24,6 +24,30 @@
           "value": "整个密度区间上 Bernoulli 初值的收敛性确立了本例三阶局部结构模型的渐近预测。内点分母的正性保证给定轨道上的有理递推式成立。"
         }
       },
+      "review": {
+        "boundary_cases": "At p=0 and p=1, the overlap rule fixes (1,1,0) and (0,0,0) respectively. The Eq. (19) equality and strict divisors are required only in the interior.",
+        "correspondence": {
+          "conclusion": "The overlap orbit tends to (q−pq²,q−2pq²,pq⁴) for all admissible densities. In the interior, both divisor factors are strictly positive at every natural index and every successor equals the Eq. (19) rational step.",
+          "correspondence": "The frozen Lean definitions match the overlap products, coordinates, starting triple, zero branch and limit in the frozen manuscript. The universal closed-interval convergence and conditional interior conclusions are the two parts of wishpool_target_prop.",
+          "definitions": "Use q=1−p, the ordered triple approximating blocks 00, 000 and 010, the Eq. (8) invariant for 00100, the Eq. (17) block update and the four Eq. (18) Bayesian extensions with the stated zero-denominator rule.",
+          "hypotheses": "The only density domain is real p in [0,1], and the orbit starts at (q²,q³,pq²). For the two positivity assertions and the rational-step equality, the density lies strictly inside the interval.",
+          "reviewer": "site-review-_FMiKQZXhm_O22VqgWyEcNEfdvD2ow-W1wV2q8ntlIY",
+          "scope": "The claim concerns the single third-order recurrence initialized by the Bernoulli family. The source credit covers the stated limit, local stability analysis and the numerical example. The formal proof covers the full family and the interior divisor obligations.",
+          "source_statement": "ArXiv:2601.00479v1, §5, printed and PDF p. 14 Proposition 4, HTML Proposition 5.1, with Eq. (19) and limit in Eq. (20). The proof after Eq. (22) on p. 16 explicitly leaves the Bernoulli basin step to numerical illustration in Fig. 4 on p. 17."
+        },
+        "dependencies": "The statement uses Mathlib real arithmetic and filter convergence, plus definitions in the frozen target. Its source correspondence uses Eqs. (6), (8), (17), (18), (19) and (20).",
+        "domains": "The parameter is real, the state is a triple of reals and the sequence is indexed by natural numbers beginning at zero.",
+        "evidence": {
+          "audit_sha256": "2f6dd919dd6c308657cef08dbdb00e3cc2c5ad3cd65d5e4780a7bf3cd7c5539d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1a106211bc3d31db79f5b07f98cf2e0bec31d21f22dd8bb8c19c00916a55d181"
+        },
+        "nonvacuity": "Each p in the closed interval determines one explicit initial state and a total overlap orbit. The antecedents for the rational steps hold, for example, at p=1/2.",
+        "preparer": "site-publication-f999f5bb1ab49c8213813bfeb0948892f9bd3dcd",
+        "reviewer": "site-review-_FMiKQZXhm_O22VqgWyEcNEfdvD2ow-W1wV2q8ntlIY",
+        "source_sha256": "07765af15e9ae0adf2b91919229f1a93a93190e3582a86b5c59ed1d695bf35e9",
+        "target_digest": "10119680d357ff3fcd585a918fd1983300ed783e2dd604c4855a2a5da39ef231"
+      },
       "source": {
         "authors": [
           "Henryk Fukś",
@@ -35,7 +59,7 @@
         "revision": "f999f5bb1ab49c8213813bfeb0948892f9bd3dcd",
         "sha256": "07765af15e9ae0adf2b91919229f1a93a93190e3582a86b5c59ed1d695bf35e9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "10119680d357ff3fcd585a918fd1983300ed783e2dd604c4855a2a5da39ef231"
     }
   }
